@@ -1,0 +1,11 @@
+{
+    "compilerOptions": {
+        "composite": true,
+        "outDir": "."
+    },
+    "files": [
+        "apiMockContainer.css.legacy.js",
+        "apiMockRuleList.css.legacy.js",
+        "apiMockTypeSelect.css.legacy.js"
+    ]
+}

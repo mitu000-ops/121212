@@ -1,0 +1,1 @@
+{"compilerOptions":{"composite":true,"outDir":".","baseUrl":".","rootDir":"../../../../../../front_end/panels/xhs_audits"},"files":["../../../../../../front_end/panels/xhs_audits/xhs_audits-meta.ts"],"references":[{"path":"./bundle-tsconfig.json"},{"path":"../../core/root/bundle-tsconfig.json"},{"path":"../../ui/legacy/bundle-tsconfig.json"}]}

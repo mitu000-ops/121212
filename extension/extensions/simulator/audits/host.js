@@ -1,0 +1,1 @@
+(()=>{const l=new class{install({context:l}){}};globalThis.extensionInstaller.install(l)})();

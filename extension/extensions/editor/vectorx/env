@@ -1,0 +1,9 @@
+platform="darwin"
+PUBLISHER="VectorXVeterinaryInc"
+PKG_NAME="VectorX"
+PKG_VERSION="1.1.2"
+PKG_OUTPUT_CHANNEL="VectorX"
+VECTORX_BUSINESS_TYPE=xhs_open
+RUN_ENV=vscode
+API_ENV=prod
+VECTORX_PLUGIN_VERSION=1.1.2

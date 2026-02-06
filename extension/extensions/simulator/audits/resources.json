@@ -1,0 +1,7 @@
+{
+  "host.js": "auto/host.js",
+  "native.js": "auto/native.js",
+  "mp-service.js": "auto/mp-service.js",
+  "mp-render.js": "auto/mp-render.js",
+  "mg-inner.js": "auto/mg-inner.js"
+}

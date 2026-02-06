@@ -1,0 +1,1 @@
+"use strict";const{ipcRenderer:e}=require("electron"),o="uiTheme",t='"dark"',r='"default"';e.on("reload-cdf",(()=>{window.location.reload()})),e.on("setTheme",((e,a)=>{const l=a?t:r;l!==localStorage.getItem(o)&&(localStorage.setItem(o,l),window.location.reload())}));

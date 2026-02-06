@@ -1,0 +1,13 @@
+{
+    "name": "mp-audits-extension",
+    "version": "0.0.1",
+    "desc": "体验评分模拟器插件",
+    "autoLoad": true,
+    "entry": {
+      "host": "./host.js",
+      "mp-service": "./mp-service.js",
+      "mp-render": "./mp-render.js",
+      "mp-native": "./native.js"
+    }
+  }
+  

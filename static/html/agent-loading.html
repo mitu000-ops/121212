@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能体加载中</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-color: #f8f9fa;
+      --text-color: #333;
+      --text-secondary: #666;
+      --primary-color: #e53e3e;
+      --primary-light: #fc8181;
+    }
+
+    body.dark-mode {
+      --bg-color: #202224;
+      --text-color: #e9ecef;
+      --text-secondary: #adb5bd;
+      --primary-color: #e53e3e;
+      --primary-light: #fc8181;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: var(--text-color);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      background-color: var(--bg-color);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 20px;
+      position: relative;
+      border: 2px solid rgba(0, 0, 0, 0.05);
+      border-radius: 50%;
+      border-top-color: var(--primary-color);
+      animation: spin 1s linear infinite;
+    }
+
+    body.dark-mode .spinner {
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--primary-color);
+    }
+
+    .status {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dots {
+      display: inline-flex;
+      margin-left: 5px;
+    }
+
+    .dots span {
+      width: 4px;
+      height: 4px;
+      margin: 0 2px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      opacity: 0;
+      animation: dots 1.5s infinite;
+    }
+
+    .dots span:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .dots span:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .dots span:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes dots {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="spinner"></div>
+    <h1>智能体初始化中</h1>
+    <p class="subtitle">正在加载智能体运行环境，请稍候...</p>
+
+    <!-- <div class="status">
+      模拟器启动中<div class="dots"><span></span><span></span><span></span></div>
+    </div> -->
+  </div>
+
+  <script>
+    // 检查URL参数设置暗黑模式
+    function checkDarkMode() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isDark = urlParams.has('isDark');
+
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+      }
+    }
+
+    // 页面加载完成后执行
+    window.addEventListener('DOMContentLoaded', () => {
+      // 首先检查是否启用暗黑模式
+      checkDarkMode();
+    });
+  </script>
+</body>
+</html>

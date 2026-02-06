@@ -1,0 +1,1 @@
+{"compilerOptions":{"composite":true,"outDir":".","baseUrl":".","rootDir":"../../../../../../front_end/panels/xhs_app_log"},"files":["../../../../../../front_end/panels/xhs_app_log/xhs_app_log-legacy.ts"],"references":[{"path":"./bundle-tsconfig.json"}]}

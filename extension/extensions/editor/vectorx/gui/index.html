@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>插件</title>
+    <style>
+        body {
+            padding: 10px;
+            font-family: var(--vscode-font-family);
+            color: var(--vscode-foreground);
+            background-color: var(--vscode-editor-background);
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .status-box {
+            padding: 10px;
+            border: 1px solid var(--vscode-widget-border);
+            border-radius: 4px;
+            background-color: var(--vscode-editor-inactiveSelectionBackground);
+        }
+        .btn {
+            background-color: var(--vscode-button-background);
+            color: var(--vscode-button-foreground);
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 2px;
+            width: 100%;
+        }
+        .btn:hover {
+            background-color: var(--vscode-button-hoverBackground);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .hidden {
+            display: none;
+        }
+        .success {
+            color: var(--vscode-testing-iconPassed);
+        }
+        .error {
+            color: var(--vscode-errorForeground);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="status-container" class="status-box">
+          Checking status...
+        </div>
+
+        <div id="action-container" class="hidden">
+            <button id="download-btn" class="btn">下载并安装</button>
+        </div>
+
+        <div id="loading-container" class="hidden">
+            <p>正在下载并安装，请稍候...</p>
+            <div id="progress-info" style="margin-top: 8px; font-size: 12px; color: var(--vscode-descriptionForeground);"></div>
+        </div>
+
+        <div id="success-container" class="hidden">
+            <div class="status-box">
+                <p class="success" id="success-message"></p>
+            </div>
+            <button id="reload-btn" class="btn">重新加载</button>
+        </div>
+    </div>
+
+    <script>
+        const vscode = acquireVsCodeApi();
+        const statusContainer = document.getElementById('status-container');
+        const actionContainer = document.getElementById('action-container');
+        const loadingContainer = document.getElementById('loading-container');
+        const successContainer = document.getElementById('success-container');
+        const downloadBtn = document.getElementById('download-btn');
+        const reloadBtn = document.getElementById('reload-btn');
+        const successMessage = document.getElementById('success-message');
+        const progressInfo = document.getElementById('progress-info');
+
+        // 恢复之前的状态
+        const previousState = vscode.getState();
+        if (previousState) {
+            // 先恢复本地状态
+            restoreState(previousState);
+        }
+        
+        // 无论是否有本地状态，都向后端请求最新状态
+        // 因为后端可能有更新的进度信息
+        vscode.postMessage({ type: 'checkStatus' });
+
+        downloadBtn.addEventListener('click', () => {
+            // 立即显示安装中状态，避免延迟
+            showInstalling();
+            vscode.postMessage({ type: 'downloadExtension' });
+        });
+
+        reloadBtn.addEventListener('click', () => {
+            vscode.postMessage({ type: 'reloadWindow' });
+        });
+        window.addEventListener('message', event => {
+            const message = event.data;
+            switch (message.type) {
+                case 'checkStatus':
+                    updateStatus(message.isInstalled, message.currentVersion);
+                    break;
+                case 'stateChange':
+                    handleStateChange(message);
+                    break;
+                case 'downloadProgress':
+                    updateProgress(message.progress, message.downloaded, message.total);
+                    break;
+            }
+        });
+
+        function handleStateChange(message) {
+            switch (message.state) {
+                case 'idle':
+                    updateStatus(false, '');
+                    break;
+                case 'installing':
+                    showInstalling();
+                    // 如果消息中包含进度信息，恢复进度显示
+                    if (message.progress !== undefined) {
+                        updateProgress(message.progress, message.downloaded, message.total);
+                    }
+                    break;
+                case 'success':
+                    showSuccess(message.extensionId, message.version);
+                    break;
+                case 'error':
+                    showError(message.error);
+                    break;
+            }
+        }
+
+        function updateStatus(isInstalled, version) {
+            hideAllViews();
+            const state = { state: isInstalled ? 'installed' : 'idle', version };
+            vscode.setState(state);
+            
+            if (isInstalled) {
+                statusContainer.innerHTML = `<span class="success">插件已安装 (v${version})</span>`;
+                statusContainer.classList.remove('hidden');
+            } else {
+                statusContainer.innerHTML = '插件未安装';
+                statusContainer.classList.remove('hidden');
+                actionContainer.classList.remove('hidden');
+            }
+        }
+        function showInstalling() {
+            hideAllViews();
+            vscode.setState({ state: 'installing' });
+            loadingContainer.classList.remove('hidden');
+            progressInfo.textContent = '准备下载...';
+            downloadBtn.disabled = true;
+        }
+
+        function updateProgress(progress, downloaded, total) {
+            const downloadedMB = (downloaded / 1024 / 1024).toFixed(2);
+            const totalMB = (total / 1024 / 1024).toFixed(2);
+            progressInfo.textContent = `下载进度: ${progress}% (${downloadedMB}MB / ${totalMB}MB)`;
+            // 保存进度到状态
+            vscode.setState({ state: 'installing', progress, downloaded, total });
+        }
+
+        function showSuccess(extensionId, version) {
+            hideAllViews();
+            vscode.setState({ state: 'success', extensionId, version });
+            successMessage.textContent = `扩展 ${extensionId} v${version} 安装成功！`;
+            successContainer.classList.remove('hidden');
+        }
+
+        function showError(error) {
+            hideAllViews();
+            vscode.setState({ state: 'error', error });
+            statusContainer.innerHTML = `<span class="error">安装失败: ${error}</span>`;
+            statusContainer.classList.remove('hidden');
+            actionContainer.classList.remove('hidden');
+        }
+
+        function hideAllViews() {
+            statusContainer.classList.add('hidden');
+            actionContainer.classList.add('hidden');
+            loadingContainer.classList.add('hidden');
+            successContainer.classList.add('hidden');
+            downloadBtn.disabled = false;
+        }
+
+        function restoreState(state) {
+            switch (state.state) {
+                case 'idle':
+                    updateStatus(false, '');
+                    break;
+                case 'installed':
+                    updateStatus(true, state.version);
+                    break;
+                case 'installing':
+                    showInstalling();
+                    // 恢复进度信息
+                    if (state.progress !== undefined) {
+                        updateProgress(state.progress, state.downloaded, state.total);
+                    }
+                    // 重新检查状态，可能已经安装完成
+                    vscode.postMessage({ type: 'checkStatus' });
+                    break;
+                case 'success':
+                    showSuccess(state.extensionId, state.version);
+                    break;
+                case 'error':
+                    showError(state.error || '未知错误');
+                    break;
+                default:
+                    vscode.postMessage({ type: 'checkStatus' });
+            }
+        }
+    </script>
+</body>
+</html>

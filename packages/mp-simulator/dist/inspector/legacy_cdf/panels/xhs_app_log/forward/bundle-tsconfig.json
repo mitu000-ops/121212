@@ -1,0 +1,1 @@
+{"compilerOptions":{"composite":true,"outDir":".","baseUrl":".","rootDir":"../../../../../../../front_end/panels/xhs_app_log/forward"},"files":["../../../../../../../front_end/panels/xhs_app_log/forward/forward.ts"],"references":[{"path":"./forward-tsconfig.json"}]}

@@ -1,0 +1,25 @@
+{
+  "name": "@xhs/mp-ide",
+  "displayName": "小红书开发者工具",
+  "version": "2.8.2",
+  "description": "小红书开发者工具",
+  "main": "main/index.js",
+  "resolutions": {
+    "got": "8.3.1"
+  },
+  "dependencies": {
+    "vscode-oniguruma": "1.5.1",
+    "archiver": "^5.3.0",
+    "ws": "^7.5.3",
+    "node-fetch": "^2.6.12",
+    "xhs-mp-compiler-cli": "2.1.4",
+    "@xhs/weapp-to-xhs": "^1.0.15",
+    "iconv-lite": "0.6.0",
+    "chokidar": "3.5.1",
+    "@xhs/uploader": "^3.0.2",
+    "prettier": "^2.5.0",
+    "@vectorx/agent-simulator": "0.5.0",
+    "@vectorx/cloud-toolkit": "0.3.2",
+    "reflect-metadata": "^0.1.13"
+  }
+}

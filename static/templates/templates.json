@@ -1,0 +1,35 @@
+{
+  "miniprogram": [
+    {
+      "name": "js-基础模版",
+      "path": "./miniprogram-1.zip",
+      "icon": "https://fe-video-qc.xhscdn.com/fe-platform/1c53c5c8e058842547d785a1a0a4d492e8366165.png?attname=fe-platform/1c53c5c8e058842547d785a1a0a4d492e8366165.png.png"
+    },
+    {
+      "name": "示例模版",
+      "path": "./xhs-miniprogram.zip",
+      "icon": "https://fe-video-qc.xhscdn.com/fe-platform/abb54de7fb8fa04d9158e0d9b8dfeede6b069285.png?attname=fe-platform/abb54de7fb8fa04d9158e0d9b8dfeede6b069285.png.png"
+    }
+  ],
+  "minigame": [
+    {
+      "name": "基础模版",
+      "path": "./xhs-minigame.zip",
+      "icon": ""
+    }
+  ],
+  "agent": [
+    {
+      "name": "基础模版",
+      "path": "./agent.zip",
+      "icon": "https://fe-video-qc.xhscdn.com/fe-platform-file/104101b831j4um90dj0e69buh3dqg0000000000gtbo89e"
+    }
+  ],
+  "miniwidget": [
+    {
+      "name": "js-基础模版",
+      "path": "./mini-widget.zip",
+      "icon": "https://fe-platform.xhscdn.com/platform/104101l031kpu59gu34069buh3dqg0000000000jecfrss"
+    }
+  ]
+}

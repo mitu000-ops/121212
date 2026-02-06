@@ -1,0 +1,1 @@
+{"compilerOptions":{"composite":true,"outDir":".","baseUrl":".","rootDir":"../../../../../../front_end/panels/xhs_api_mock"},"files":["../../../../../../front_end/panels/xhs_api_mock/xhs_api_mock.ts"],"references":[{"path":"./legacy_css_files-tsconfig.json"},{"path":"./xhs_api_mock-tsconfig.json"}]}

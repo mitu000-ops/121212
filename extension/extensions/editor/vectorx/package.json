@@ -1,0 +1,72 @@
+{
+	"name": "VectorX-CoCoder",
+	"displayName": "Co-Coder",
+	"description": "Co-Coder，专为小红书小程序、小组件和智能体等开发而生",
+	"publisher": "VectorXVeterinaryInc",
+	"version": "0.0.1",
+	"license": "SEE LICENSE IN LICENSE-vscode.txt",
+	"icon": "assets/icons/icon.png",
+	"galleryBanner": {
+		"color": "#617A91",
+		"theme": "dark"
+	},
+	"engines": {
+		"vscode": "^1.84.0",
+		"node": "20.18.1"
+	},
+	"author": {
+		"name": "Co-Coder"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/VectorXInc/Co-Coder"
+	},
+	"homepage": "https://github.com/VectorXInc/Co-Coder",
+	"categories": [
+		"AI",
+		"Chat",
+		"Programming Languages",
+		"Education",
+		"Snippets",
+		"Testing"
+	],
+	"keywords": [
+		"claude",
+		"dev",
+		"mcp",
+		"openrouter",
+		"coding",
+		"agent",
+		"autonomous",
+		"chatgpt",
+		"sonnet",
+		"ai",
+		"llama",
+		"vectorx"
+	],
+	"activationEvents": [
+		"onLanguage",
+		"onStartupFinished"
+	],
+	"main": "./extension.js",
+	"contributes": {
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "vectorx-ActivityBar",
+					"title": "Co-Coder",
+					"icon": "assets/icons/icon.png"
+				}
+			]
+		},
+		"views": {
+			"vectorx-ActivityBar": [
+				{
+					"type": "webview",
+					"id": "VectorX.SidebarProvider",
+					"name": ""
+				}
+			]
+		}
+	}
+}

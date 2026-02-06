@@ -1,0 +1,7 @@
+{
+    "version": "0.0.1",
+    "manifest_version": "0.0.1",
+    "name": "Audits-extension",
+    "devtools_page": "devtools.html"
+  }
+  

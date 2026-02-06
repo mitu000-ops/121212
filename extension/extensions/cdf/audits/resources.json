@@ -1,0 +1,6 @@
+{
+  "index.js": "auto/index.js",
+  "devtools.js": "auto/devtools.js",
+  "devtools.html": "auto/devtools.html",
+  "index.html": "auto/index.html"
+}

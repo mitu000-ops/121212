@@ -1,0 +1,1 @@
+{"compilerOptions":{"composite":true,"outDir":".","baseUrl":".","rootDir":"../../../../../../front_end/panels/xhs_app_data"},"files":["../../../../../../front_end/panels/xhs_app_data/xhs_app_data.ts"],"references":[{"path":"./legacy_css_files-tsconfig.json"},{"path":"./xhs_app_data-tsconfig.json"}]}
